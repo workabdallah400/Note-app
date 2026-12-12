@@ -1,18 +1,23 @@
-import 'package:flutter/cupertino.dart';
-import 'package:kr/screen/NoteItem.dart';
+import 'package:flutter/material.dart';
+
+import '../model/note.dart';
+import 'NoteItem.dart';
 
 class Notelistview extends StatelessWidget {
-  const Notelistview({super.key});
+  final List<Note> notes;
+
+  const Notelistview({super.key, required this.notes});
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(itemBuilder: (Context,index){
+    return ListView.builder(
+      itemCount: notes.length,
+      itemBuilder: (context, index) {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 1),
-          child: const NoteItem(),
+          child: NoteItem(note: notes[index]),
         );
-      }
-
+      },
     );
   }
 }

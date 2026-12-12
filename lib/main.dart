@@ -1,21 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:kr/screen/logo.dart';
-void main(){
+import 'package:provider/provider.dart';
+
+import 'provider/notes_provider.dart';
+import 'screen/logo.dart';
+
+void main() {
   runApp(const NotesApp());
 }
-class NotesApp extends StatefulWidget {
+
+class NotesApp extends StatelessWidget {
   const NotesApp({super.key});
 
   @override
-  State<NotesApp> createState() => _NotesAppState();
-}
-
-class _NotesAppState extends State<NotesApp> {
-  @override
   Widget build(BuildContext context) {
-    return MaterialApp(theme: ThemeData(),
-    home: LogoScreen()
-
+    return ChangeNotifierProvider(
+      create: (_) => NotesProvider()..load(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: const Color(0xFF1F1F1F),
+        ),
+        home: const LogoScreen(),
+      ),
     );
   }
 }
